@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI Pulse</title>
+<link rel="stylesheet" href="/page.css">
+<script src="/words.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <svg id="logo" aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="14"/><path d="M10 22h5l4-10 6 20 4-10h5"/></svg>
+    <nav id="pages">
+      <i class="slide"></i>
+      <a href="#" data-page="live"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><b data-say>Live</b></a>
+      <a href="#today" data-page="today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg><b data-say>Today</b></a>
+      <a href="#usage" data-page="usage"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg><b data-say>Usage</b></a>
+      <a href="#history" data-page="history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5"/></svg><b data-say>History</b></a>
+      <a href="#about" data-page="about"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.5v.2"/></svg><b data-say>About</b><i id="fresh" hidden></i></a>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <div id="heading"><h1 id="title"></h1><p id="sub" class="soft"></p></div>
+      <div id="tools" role="group" aria-label="Claude, Codex" hidden>
+        <i class="slide"></i><button type="button" data-tool="" data-say>All</button><button type="button" data-tool="claude">Claude</button><button type="button" data-tool="codex">Codex</button>
+      </div>
+      <label id="search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5"/></svg><input type="search" aria-label="Search sessions" placeholder="Search sessions" autocomplete="off" spellcheck="false"></label>
+      <button type="button" id="theme" role="switch" aria-label="Dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg></button>
+      <a id="bell" href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><span hidden></span></a>
+    </header>
+    <div id="silent" class="note" hidden><span data-say>Notifications are off, so alerts can't reach you.</span><button type="button" data-say>Turn on</button></div>
+    <p id="battery" class="note" hidden></p>
+    <p id="problem" class="note" role="status" hidden></p>
+    <div id="view"></div>
+  </main>
+</div>
+<dialog id="viewer" aria-label="Pictures" dir="ltr">
+  <div class="bar"><span id="which"></span><button type="button" id="close" aria-label="Close">✕</button></div>
+  <div id="stage"><img id="big" alt="" tabindex="0"></div>
+  <button type="button" id="before" aria-label="Previous">‹</button><button type="button" id="after" aria-label="Next">›</button>
+</dialog>
+<script src="/motion.js"></script>
+<script src="/about.js"></script>
+<script src="/page.js"></script>
+</body>
+</html>
